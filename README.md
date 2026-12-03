@@ -579,3 +579,7 @@ Each table is repaired in one transaction under `SHARE ROW EXCLUSIVE` with a 10-
 CI (`.github/workflows/ci.yml`) runs basedpyright and the full suite, DB modules included, against a TimescaleDB service container.
 
 [Renovate](https://docs.renovatebot.com/) (`renovate.json`) opens weekly PRs for GitHub Actions, the CI TimescaleDB image, Python dependencies and `uv.lock`. It bumps psycopg in `pyproject.toml` and `manifest.json` together; merging such a PR changes what users' HA installs on the next release. The `hacs.json` minimum HA version is not managed — raise it by hand.
+
+## GSD
+
+This project has GSD planning state in `.planning/`. GSD is not installed in this repo or globally. Before using `/gsd-*` here, install it in the checkout: `npx -y --package=@opengsd/gsd-core@latest -- gsd-core --claude --local`. The install is tied to its checkout (absolute paths, hooks in `.claude/settings.local.json`), so never commit it: add its files to `.gitignore` as in [pc-switcher](https://github.com/flaksit/pc-switcher/blob/main/.gitignore).
